@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10050b">
+<title>Shailendra Gour | New Year 2027 Surprise</title>
+<style>
+:root{--red:#ff315b;--pink:#ff7893;--gold:#ffd18a;--bg:#10050b;--panel:#210b15}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% 35%,#421022 0,#1b0812 48%,#090309 100%)}
+button{font:inherit;cursor:pointer}
+#app{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 18px 30px;position:relative;isolation:isolate}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);background:radial-gradient(circle,#ff315b66,transparent 68%);animation:float 8s ease-in-out infinite}
+.orb.one{width:280px;height:280px;left:-100px;top:10%}.orb.two{width:340px;height:340px;right:-140px;bottom:0;animation-delay:-3s}
+@keyframes float{50%{transform:translate(25px,-25px) scale(1.1)}}
+.top{width:min(720px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.brand{font-size:.75rem;letter-spacing:.19em;color:#ffb2c1;font-weight:800}
+.tools{display:flex;gap:8px}
+.small{border:1px solid #ffffff25;background:#ffffff0d;color:#fff;border-radius:999px;padding:9px 12px;font-size:.78rem;transition:background .2s,border-color .2s,transform .15s}
+.small:hover{background:#ffffff1c;border-color:#ff789366}
+.small:active{transform:scale(.96)}
+#soundBtn.active{border-color:#ff7893aa;background:#ff315b2b;box-shadow:0 0 16px #ff315b44}
+main{width:min(720px,100%);text-align:center}
+.step{display:none;animation:appear .7s ease both}.step.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.eyebrow{color:#ff9bb0;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:800}
+h1{font-family:Georgia,serif;font-weight:700;line-height:1.05;font-size:clamp(2.4rem,10vw,5rem);margin:12px 0;color:#fff;text-shadow:0 0 28px #ff315b77}
+h2{font-family:Georgia,serif;font-size:clamp(1.8rem,7vw,3rem);margin:10px 0 12px}
+p{color:#e9cbd3;line-height:1.65;margin:10px auto;max-width:540px}
+.accent{color:#ff7893}
+.primary{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#ff315b,#b90939);color:white;font-weight:800;box-shadow:0 10px 32px #ff315b40;margin-top:16px;transition:transform .15s,box-shadow .2s}
+.primary:active{transform:scale(.97)}
+.primary:disabled{cursor:not-allowed}
+.hint{font-size:.82rem;color:#d9aab7;margin-top:12px}
+.progress{display:flex;justify-content:center;gap:7px;margin:18px 0 0}
+.dot{width:7px;height:7px;border-radius:50%;background:#ffffff30}.dot.on{background:#ff5276;box-shadow:0 0 10px #ff5276}
+.heart-wrap{height:245px;width:min(330px,88vw);display:grid;place-items:center;position:relative;margin:8px auto}
+.heart-guide{position:absolute;width:78%;height:90%;overflow:visible;filter:drop-shadow(0 0 12px #ff315b55)}
+.heart-guide path{fill:#ff315b0b;stroke:#ff789399;stroke-width:3;stroke-dasharray:7 7;stroke-linecap:round}
+#draw{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.progress-track{height:9px;width:min(330px,88vw);margin:0 auto 8px;background:#ffffff20;border-radius:99px;overflow:hidden}
+#heartProgress{height:100%;width:0;background:linear-gradient(90deg,#ff315b,#ffb0bd);border-radius:99px;transition:width .12s;box-shadow:0 0 12px #ff315b}
+
+.gate-scene{height:270px;display:flex;align-items:center;justify-content:center;perspective:900px;margin:10px auto}
+.gate{width:min(390px,90vw);height:235px;position:relative;border:5px solid #8d263e;border-radius:12px 12px 4px 4px;background:linear-gradient(#3b0d1c,#170610);box-shadow:0 0 40px #ff315b45,inset 0 0 30px #000}
+.gate:before{content:"";position:absolute;inset:-19px -15px -5px;border:7px solid #a63a50;border-bottom:0;border-radius:130px 130px 0 0;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(110deg,#8b1735,#3b0a1b 50%,#a82a48);border:2px solid #d36a7d;transition:transform 1.5s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
+.door:after{content:"";width:65%;height:78%;border:2px solid #e99aa9aa;box-shadow:inset 0 0 20px #17030b;border-radius:5px}
+.door.left{left:0;transform-origin:left center;border-radius:6px 0 0 0}.door.right{right:0;transform-origin:right center;border-radius:0 6px 0 0}
+.gate.open .left{transform:rotateY(-105deg)}.gate.open .right{transform:rotateY(105deg)}
+.knob{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:#ffd18a;z-index:2;box-shadow:0 0 8px #ffd18a}.left .knob{right:12px}.right .knob{left:12px}
+.candle-stage{height:250px;display:grid;place-items:center;position:relative}
+.candle{position:relative;width:44px;height:135px;border-radius:8px 8px 5px 5px;background:linear-gradient(90deg,#b91f42,#ff9aac 45%,#c51f45);box-shadow:0 0 28px #ff315b55}
+.candle:before{content:"";position:absolute;top:-9px;left:0;width:44px;height:16px;border-radius:50%;background:#ffd1d9}
+.wick{position:absolute;top:-18px;left:20px;width:4px;height:13px;background:#30202a}
+.flame{position:absolute;top:-70px;left:7px;width:30px;height:58px;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 70%,#fff7b2 0 13%,#ffc24d 35%,#ff4a25 72%,transparent 74%);filter:drop-shadow(0 0 16px #ff8a27);transform-origin:50% 90%;animation:flicker .13s infinite alternate}
+.flame.off{display:none}
+@keyframes flicker{to{transform:rotate(5deg) scale(.93)}}
+.smoke{position:absolute;top:-65px;left:16px;width:14px;height:50px;border-radius:50%;background:#ffffff55;filter:blur(7px);opacity:0;animation:smoke 2s ease-out forwards}
+@keyframes smoke{from{opacity:.75;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-55px) scale(2)}}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:4}
+.final-title{font-size:clamp(3.5rem,15vw,7rem);background:linear-gradient(#fff7d7,#ffb0bd 45%,#ff315b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #ff315b88)}
+.wish-card{margin:20px auto 0;padding:22px;border:1px solid #ff789344;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ff315b0b);box-shadow:0 15px 50px #0005;max-width:560px}
+.wish-card p{font-size:1.04rem}
+.signature{color:#ff9eb1;font-family:Georgia,serif;font-size:1.15rem;margin-top:16px}
+.footer{font-size:.7rem;color:#b98c99;margin-top:28px}
+.hidden{display:none!important}
+
+/* Extra celebration layers */
+.heart-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffb4c4;box-shadow:0 0 12px #ff315b;pointer-events:none;animation:sparkFly .65s ease-out forwards}
+@keyframes sparkFly{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.petal{position:absolute;top:-30px;width:13px;height:20px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#ff9aae,#a80d35);opacity:.85;animation:petalFall var(--fall) linear forwards}
+@keyframes petalFall{to{transform:translate3d(var(--drift),110vh,0) rotate(780deg);opacity:.05}}
+.portal-wrap{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#080208eF;opacity:0;pointer-events:none;transition:opacity .45s}
+.portal-wrap.show{opacity:1;pointer-events:auto}
+.portal{width:min(58vw,250px);aspect-ratio:1;border-radius:50%;border:5px solid #ff5276;background:radial-gradient(circle,#fff0f4 0 3%,#ff315b 12%,#7a0b36 42%,#12030d 70%);box-shadow:0 0 25px #ff315b,0 0 90px #ff315b99;animation:portalPulse 1s ease-in-out infinite alternate;transform:scale(.15);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.portal-wrap.show .portal{transform:scale(1)}
+@keyframes portalPulse{to{filter:hue-rotate(22deg) brightness(1.3);box-shadow:0 0 50px #ff315b,0 0 130px #ff315b}}
+.portal-label{position:absolute;bottom:16%;font-family:Georgia,serif;color:#ffd5df;letter-spacing:.12em;text-shadow:0 0 18px #ff315b}
+.countdown{font-family:Georgia,serif;font-size:clamp(5rem,24vw,10rem);font-weight:900;color:#fff;text-shadow:0 0 25px #ff315b,0 0 65px #ff315b;animation:countPop .85s ease both}
+@keyframes countPop{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+.letter-envelope{margin:20px auto 12px;width:190px;height:125px;position:relative;border-radius:10px;background:linear-gradient(145deg,#ff9aac,#a50e38);box-shadow:0 10px 30px #0007;display:grid;place-items:center;color:#5c071e;font-size:2.8rem;cursor:pointer;transition:transform .2s}
+.letter-envelope:hover{transform:scale(1.04)}
+.letter-envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d83258 50%);clip-path:polygon(0 0,100% 0,50% 62%);border-radius:10px 10px 0 0}
+.letter-paper{max-height:0;overflow:hidden;transition:max-height 1s ease,padding .6s ease;background:#fff0f3;color:#501024;border-radius:12px;padding:0 18px;max-width:530px;margin:0 auto}
+.letter-paper.open{max-height:260px;padding:18px}
+.letter-paper p{color:#501024}
+.card-preview{margin:18px auto;padding:24px 18px;max-width:500px;border:1px solid #ff9aae;border-radius:18px;background:radial-gradient(circle at top,#7d1535,#220711 68%);box-shadow:0 0 35px #ff315b33}
+.card-preview h3{font:700 clamp(1.8rem,7vw,3rem) Georgia,serif;color:#ffd0da;margin:8px}
+.card-preview .card-name{font-size:1.1rem;letter-spacing:.14em;color:#ff9eb1}
+.type-line{min-height:3.5em}
+.secret-ending{opacity:0;transform:translateY(12px);transition:all 1.2s ease;color:#ffd0da;font-family:Georgia,serif;font-size:1.2rem;margin-top:18px}
+.secret-ending.reveal{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#2a0b17ee;border:1px solid #ff789366;color:#fff;padding:11px 18px;border-radius:999px;font-size:.86rem;box-shadow:0 10px 30px #0009;opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(min-width:700px){#app{padding-top:28px}.heart-wrap{height:280px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="orb one"></div><div class="orb two"></div></div>
+<canvas id="fireworks"></canvas>
+<div class="petals" id="petals"></div>
+<div class="portal-wrap" id="portalWrap"><div class="portal"></div><div class="portal-label">A NEW CHAPTER AWAITS</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="app">
+  <header class="top">
+    <div class="brand">A LITTLE SURPRISE • 2027</div>
+    <div class="tools"><button class="small" id="soundBtn" aria-label="Toggle sound" aria-pressed="false">♫ Sound: Off</button><button class="small" id="fullBtn" aria-label="Toggle fullscreen">⛶</button></div>
+  </header>
+  <main>
+    <section class="step active" id="s0">
+      <div class="eyebrow">A special moment for</div>
+      <h1>Shailendra<br><span class="accent">Gour</span></h1>
+      <p>Ek chhota sa surprise… aur naye saal ki dher saari khushiyan. Ready?</p>
+      <button class="primary" id="startBtn">Let's Begin ✨</button>
+    </section>
+    <section class="step" id="s1">
+      <div class="eyebrow">Step 01 · A little creativity</div><h2>Make a <span class="accent">Heart</span> ❤️</h2>
+      <p>Apni ungli se neeche ek heart draw karo. Dil se banaya hua heart hi is surprise ki chaabi hai!</p>
+      <div class="heart-wrap">
+        <svg class="heart-guide" viewBox="0 0 220 200" aria-hidden="true"><path d="M110 177 C91 157 20 111 20 62 C20 27 62 10 91 31 C101 38 107 48 110 56 C113 48 119 38 129 31 C158 10 200 27 200 62 C200 111 129 157 110 177 Z"/></svg>
+        <canvas id="draw"></canvas>
+      </div>
+      <div class="progress-track"><div id="heartProgress"></div></div>
+      <div class="hint" id="drawHint">Trace the full heart outline. Progress: 0%</div>
+      <button class="primary" id="heartDone" disabled style="opacity:.45">Heart Created ✓</button>
+    </section>
+    <section class="step" id="s2">
+      <div class="eyebrow">Step 02 · The next surprise</div><h2>Open the <span class="accent">Magic Gate</span></h2>
+      <p>Is gate ke peeche 2027 ki ek special wish tumhara intezaar kar rahi hai.</p>
+      <div class="gate-scene"><div class="gate" id="gate"><div class="door left"><i class="knob"></i></div><div class="door right"><i class="knob"></i></div></div></div>
+      <button class="primary" id="openGate">Open the Gate 🚪</button><div class="hint">Tap the button and watch the doors open.</div>
+    </section>
+    <section class="step" id="s3">
+      <div class="eyebrow">Step 03 · Make a wish</div><h2>One little <span class="accent">Wish</span> 🕯️</h2>
+      <p>Ek gehri saans lo… apni wish socho… aur candle par phoonk maaro!</p>
+      <div class="candle-stage"><div class="candle"><div class="wick"></div><div class="flame" id="flame"></div></div></div>
+      <button class="primary" id="blowBtn">🎤 Blow to make a wish</button>
+      <div class="hint" id="blowHint">Microphone permission ke baad phone ke paas softly blow karo. Ya button se candle bujha do.</div>
+      <button class="primary hidden" id="manualBlowBtn" style="margin-top:10px">Blow out candle 💨</button>
+      <div id="countdownBox" class="hidden" style="padding:12px"><div class="eyebrow">Get ready for the celebration</div><div class="countdown" id="countNum">10</div><div class="hint">A new year. A fresh start. A thousand possibilities.</div></div>
+    </section>
+    <section class="step" id="s4">
+      <div class="eyebrow">A brand-new chapter begins</div>
+      <h1 class="final-title">2027</h1>
+      <h2>Happy New Year! 🎆</h2>
+      <p>Shailendra Gour, here's to fresh beginnings, big smiles and unforgettable memories!</p>
+      <div class="wish-card">
+        <div class="eyebrow">A friendship wish, just for you</div>
+        <p class="type-line" id="typedWish">Dear Shailendra, naye saal mein tumhari life khushiyon, success aur naye opportunities se bhar jaaye. Har challenge tumhe aur strong banaye, har din ek nayi wajah de smile karne ki, aur hamari friendship hamesha aise hi bani rahe.</p>
+        <p>Thank you for being a wonderful friend. 2027 mein aur bhi amazing memories banayein!</p>
+        <div class="signature">Wishing you an incredible 2027 ❤️</div>
+      </div>
+      <h2 style="margin-top:26px">A little letter for you 💌</h2>
+      <div class="letter-envelope" id="envelope" role="button" tabindex="0" aria-label="Open friendship letter">✉</div>
+      <div class="hint">Tap the envelope to open your secret friendship letter.</div>
+      <div class="letter-paper" id="letterPaper"><p>Dear Shailendra, dosti ka matlab har din baat karna nahi, balki ek doosre ke liye achhi wishes rakhna hai. Thank you for being part of the journey. May 2027 bring you courage, laughter, success and memories worth keeping. Stay awesome, dost! ❤️</p></div>
+      <div class="card-preview" id="cardPreview">
+        <div class="card-name">FOR SHAILENDRA GOUR</div>
+        <h3>Happy New Year<br>2027</h3>
+        <p>New year. New memories. Same amazing friendship.</p>
+        <div class="signature">With best wishes ❤️</div>
+      </div>
+      <button class="primary" id="shareCardBtn">Share Friendship Card ↗</button>
+      <div class="secret-ending" id="secretEnding">Some friendships make every year special. Here's to ours. ❤️</div>
+      <button class="primary" id="shareBtn">Share this Surprise ↗</button>
+      <button class="small" id="replayBtn" style="margin:16px 0 0">↻ Replay the surprise</button>
+    </section>
+    <div class="progress" aria-label="Progress"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  </main>
+  <div class="footer">MADE WITH FRIENDSHIP & GOOD WISHES · 2027</div>
+</div>
+<script>
+const sections = [...document.querySelectorAll('.step')];
+const dots = [...document.querySelectorAll('.dot')];
+const soundBtn = document.getElementById('soundBtn');
+const toastEl = document.getElementById('toast');
+let current = 0, sound = false, stream = null, analyser = null, blowTimer = null, countdownTimer = null, fireworksOn = false, gateTimers = [], toastTimer = null;
+
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+}
+
+/* =========================================================================
+   CINEMATIC WEB AUDIO ENGINE
+   - Mastering DynamicsCompressor + Limiter so SFX & music are loud and clean
+     without clipping or distortion.
+   - Procedural stereo hall reverb for emotional depth.
+   - Singleton continuous emotional New Year background music (seamless loop)
+     that never stops between sections and never duplicates tracks.
+   - Single Sound ON/OFF control with immediate mute & smooth resume.
+   ========================================================================= */
+const AudioEngine = (() => {
+  let ctx = null;
+  let masterGain = null;
+  let compressor = null;
+  let sfxBus = null;
+  let musicBus = null;
+  let musicFilter = null;
+  let reverbNode = null;
+  let reverbGain = null;
+  let noiseBuffer = null;
+  let musicRunning = false;
+  let musicTimer = null;
+  let nextStepTime = 0;
+  let stepIndex = 0;
+  let lastSparkSound = 0;
+  let lastFwSound = 0;
+  let unlocked = false;
+
+  // Emotional cinematic New Year chord progression (F - C - Dm - Bb, repeated over 2 phrases)
+  // Frequencies in Hz
+  const CHORDS = [
+    // Phrase A (hopeful & warm)
+    { bass: 87.31,  pad: [174.61, 220.00, 261.63, 329.63], arp: [349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 523.25, 392.00] }, // Fmaj7
+    { bass: 130.81, pad: [196.00, 261.63, 329.63, 392.00], arp: [392.00, 493.88, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88] }, // C/G
+    { bass: 146.83, pad: [174.61, 220.00, 293.66, 349.23], arp: [440.00, 523.25, 587.33, 698.46, 587.33, 523.25, 440.00, 349.23] }, // Dm7
+    { bass: 116.54, pad: [174.61, 233.08, 293.66, 349.23], arp: [349.23, 440.00, 466.16, 587.33, 698.46, 587.33, 466.16, 440.00] }, // Bbmaj7
+    // Phrase B (emotional lift & sparkle)
+    { bass: 87.31,  pad: [174.61, 220.00, 261.63, 349.23], arp: [523.25, 659.25, 698.46, 880.00, 698.46, 659.25, 523.25, 440.00] }, // F
+    { bass: 130.81, pad: [196.00, 246.94, 329.63, 392.00], arp: [493.88, 587.33, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33] }, // C/Em
+    { bass: 146.83, pad: [220.00, 261.63, 293.66, 349.23], arp: [587.33, 698.46, 880.00, 1046.50, 880.00, 698.46, 587.33, 523.25] }, // Dm7
+    { bass: 130.81, pad: [174.61, 233.08, 261.63, 349.23], arp: [466.16, 523.25, 698.46, 783.99, 698.46, 587.33, 523.25, 440.00] }  // F/C lift -> Bb/C
+  ];
+
+  // Sparkling high New Year counter-melody notes (null = rest)
+  const BELL_LINE = [
+    1046.50, null, null, null, 880.00, null, 783.99, null,
+    null, null, 659.25, null, 783.99, null, null, null,
+    880.00, null, null, null, 1046.50, null, 880.00, null,
+    null, null, 698.46, null, 587.33, null, null, null,
+    1046.50, null, 1174.66, null, 1318.51, null, 1046.50, null,
+    1174.66, null, null, null, 987.77, null, 783.99, null,
+    1396.91, null, 1318.51, null, 1174.66, null, 1046.50, null,
+    880.00, null, 783.99, null, 698.46, null, null, null
+  ];
+
+  const STEP_DURATION = 0.48; // ~125 BPM eighth-note shimmer (~30.7s seamless loop)
+  const TOTAL_STEPS = CHORDS.length * 8; // 64 steps
+
+  function buildReverbImpulse(audioCtx, seconds = 2.4, decay = 2.6) {
+    const rate = audioCtx.sampleRate;
+    const len = Math.floor(rate * seconds);
+    const impulse = audioCtx.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+      }
+    }
+    return impulse;
+  }
+
+  function buildNoiseBuffer(audioCtx, seconds = 2.0) {
+    const len = Math.floor(audioCtx.sampleRate * seconds);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    // Warm pink-ish noise for natural wind/fireworks/paper textures
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      b3 = 0.86650 * b3 + white * 0.3104856;
+      b4 = 0.55000 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.0168980;
+      data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11));
+      b6 = white * 0.115926;
+    }
+    return buf;
+  }
+
+  function ensureContext() {
+    try {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!ctx) {
+        ctx = new AudioCtor();
+
+        // Mastering chain: loud, warm, punchy, zero digital clipping
+        compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+        compressor.knee.setValueAtTime(18, ctx.currentTime);
+        compressor.ratio.setValueAtTime(4, ctx.currentTime);
+        compressor.attack.setValueAtTime(0.004, ctx.currentTime);
+        compressor.release.setValueAtTime(0.16, ctx.currentTime);
+
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(sound ? 1.0 : 0.0001, ctx.currentTime);
+
+        // Loud SFX bus
+        sfxBus = ctx.createGain();
+        sfxBus.gain.setValueAtTime(1.15, ctx.currentTime);
+
+        // Warm continuous background music bus
+        musicBus = ctx.createGain();
+        musicBus.gain.setValueAtTime(0.46, ctx.currentTime);
+
+        musicFilter = ctx.createBiquadFilter();
+        musicFilter.type = 'lowpass';
+        musicFilter.frequency.setValueAtTime(3400, ctx.currentTime);
+        musicFilter.Q.setValueAtTime(0.6, ctx.currentTime);
+
+        // Lush hall reverb send
+        reverbNode = ctx.createConvolver();
+        reverbNode.buffer = buildReverbImpulse(ctx, 2.2, 2.5);
+        reverbGain = ctx.createGain();
+        reverbGain.gain.setValueAtTime(0.32, ctx.currentTime);
+
+        noiseBuffer = buildNoiseBuffer(ctx, 2.0);
+
+        // Routing
+        sfxBus.connect(compressor);
+        sfxBus.connect(reverbNode);
+        musicBus.connect(musicFilter);
+        musicFilter.connect(compressor);
+        musicFilter.connect(reverbNode);
+        reverbNode.connect(reverbGain);
+        reverbGain.connect(compressor);
+        compressor.connect(masterGain);
+        masterGain.connect(ctx.destination);
+      }
+
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+
+      // iOS Safari unlock: play a tiny silent buffer once inside gesture
+      if (!unlocked) {
+        const silent = ctx.createBuffer(1, 1, ctx.sampleRate);
+        const src = ctx.createBufferSource();
+        src.buffer = silent;
+        src.connect(ctx.destination);
+        src.start(0);
+        unlocked = true;
+      }
+      return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function scheduleTone({ freq, endFreq = null, start, dur, type = 'sine', gain = 0.25, attack = 0.015, bus = sfxBus }) {
+    if (!ctx || !bus) return;
+    try {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      if (endFreq && endFreq > 0) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+      }
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(gain, start + Math.min(attack, dur * 0.4));
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(g);
+      g.connect(bus);
+      osc.start(start);
+      osc.stop(start + dur + 0.04);
+    } catch (e) {}
+  }
+
+  function scheduleNoise({ start, dur, filterType = 'bandpass', freq = 1000, endFreq = null, q = 1.0, gain = 0.28, attack = 0.015, bus = sfxBus }) {
+    if (!ctx || !noiseBuffer || !bus) return;
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const offset = Math.random() * Math.max(0.01, noiseBuffer.duration - dur);
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(freq, start);
+      if (endFreq && endFreq > 0) {
+        filter.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+      }
+      filter.Q.setValueAtTime(q, start);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(gain, start + Math.min(attack, dur * 0.35));
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(bus);
+      src.start(start, offset, dur + 0.05);
+      src.stop(start + dur + 0.08);
+    } catch (e) {}
+  }
+
+  // ---- Continuous Emotional Cinematic Background Music ----
+  function playMusicStep(step, t) {
+    const chordIdx = Math.floor(step / 8);
+    const inChord = step % 8;
+    const chord = CHORDS[chordIdx];
+
+    // On downbeat of each chord bar, play lush warm pad + deep cinematic bass
+    if (inChord === 0) {
+      const barDur = STEP_DURATION * 8;
+      // Bass root
+      scheduleTone({ freq: chord.bass, start: t, dur: barDur + 0.5, type: 'sine', gain: 0.28, attack: 0.28, bus: musicBus });
+      scheduleTone({ freq: chord.bass * 2, start: t, dur: barDur + 0.2, type: 'triangle', gain: 0.07, attack: 0.35, bus: musicBus });
+
+      // Lush detuned cinematic string/synth pad
+      chord.pad.forEach((pf, idx) => {
+        const detune = (idx % 2 === 0 ? -0.003 : 0.003);
+        scheduleTone({ freq: pf * (1 + detune), start: t, dur: barDur + 0.9, type: 'triangle', gain: 0.068, attack: 0.85, bus: musicBus });
+        scheduleTone({ freq: pf, start: t, dur: barDur + 0.7, type: 'sine', gain: 0.062, attack: 0.65, bus: musicBus });
+      });
+    }
+
+    // Emotional piano / celesta arpeggio flowing continuously
+    const arpFreq = chord.arp[inChord];
+    if (arpFreq) {
+      const isAccent = inChord === 0 || inChord === 4;
+      scheduleTone({ freq: arpFreq, start: t, dur: STEP_DURATION * 2.6, type: 'sine', gain: isAccent ? 0.145 : 0.105, attack: 0.02, bus: musicBus });
+      scheduleTone({ freq: arpFreq * 2, start: t, dur: STEP_DURATION * 1.4, type: 'triangle', gain: isAccent ? 0.036 : 0.022, attack: 0.015, bus: musicBus });
+    }
+
+    // Sparkling New Year bell melody
+    const bellFreq = BELL_LINE[step];
+    if (bellFreq) {
+      scheduleTone({ freq: bellFreq, start: t, dur: STEP_DURATION * 4.2, type: 'sine', gain: 0.095, attack: 0.018, bus: musicBus });
+      scheduleTone({ freq: bellFreq * 2, start: t, dur: STEP_DURATION * 1.8, type: 'sine', gain: 0.028, attack: 0.01, bus: musicBus });
+    }
+  }
+
+  function scheduler() {
+    if (!musicRunning || !sound || !ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    const lookahead = 0.25;
+    if (nextStepTime < ctx.currentTime - 0.5) {
+      nextStepTime = ctx.currentTime + 0.05;
+    }
+    while (nextStepTime < ctx.currentTime + lookahead) {
+      playMusicStep(stepIndex, nextStepTime);
+      stepIndex = (stepIndex + 1) % TOTAL_STEPS;
+      nextStepTime += STEP_DURATION;
+    }
+  }
+
+  function startMusic() {
+    const c = ensureContext();
+    if (!c || !sound) return;
+    if (musicRunning) {
+      // Ensure masterGain is smoothly up
+      masterGain.gain.cancelScheduledValues(c.currentTime);
+      masterGain.gain.setTargetAtTime(1.0, c.currentTime, 0.06);
+      return;
+    }
+    musicRunning = true;
+    nextStepTime = c.currentTime + 0.06;
+    scheduler();
+    clearInterval(musicTimer);
+    musicTimer = setInterval(scheduler, 80);
+  }
+
+  function stopMusic() {
+    musicRunning = false;
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+
+  function setSoundEnabled(on) {
+    sound = !!on;
+    soundBtn.textContent = '♫ Sound: ' + (sound ? 'On' : 'Off');
+    soundBtn.setAttribute('aria-pressed', String(sound));
+    soundBtn.classList.toggle('active', sound);
+
+    if (sound) {
+      const c = ensureContext();
+      if (!c) return;
+      const now = c.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.linearRampToValueAtTime(1.0, now + 0.08);
+      startMusic();
+    } else {
+      if (ctx && masterGain) {
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+      }
+      stopMusic();
+    }
+  }
+
+  function canPlaySFX() {
+    if (!sound) return false;
+    const c = ensureContext();
+    if (!c) return false;
+    if (musicRunning === false) startMusic();
+    return true;
+  }
+
+  // ---- Loud, Clean, Cinematic Sound Effects ----
+
+  function playClick() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    scheduleTone({ freq: 720, endFreq: 320, start: t, dur: 0.065, type: 'triangle', gain: 0.34, attack: 0.004 });
+    scheduleTone({ freq: 1440, endFreq: 900, start: t, dur: 0.035, type: 'sine', gain: 0.16, attack: 0.002 });
+  }
+
+  function playSparkleTick() {
+    if (!canPlaySFX()) return;
+    const nowMs = performance.now();
+    if (nowMs - lastSparkSound < 95) return;
+    lastSparkSound = nowMs;
+    const t = ctx.currentTime;
+    const notes = [784, 880, 1047, 1175, 1319, 1568];
+    const f = notes[Math.floor(Math.random() * notes.length)];
+    scheduleTone({ freq: f, start: t, dur: 0.14, type: 'sine', gain: 0.12, attack: 0.005 });
+  }
+
+  function playRetrySoft() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    scheduleTone({ freq: 330, endFreq: 277, start: t, dur: 0.18, type: 'triangle', gain: 0.28, attack: 0.01 });
+    scheduleTone({ freq: 262, endFreq: 220, start: t + 0.11, dur: 0.24, type: 'sine', gain: 0.26, attack: 0.01 });
+  }
+
+  function playHeartComplete() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    // Warm emotional harp/chime bloom
+    scheduleTone({ freq: 130.81, start: t, dur: 1.2, type: 'sine', gain: 0.36, attack: 0.04 });
+    [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51].forEach((f, i) => {
+      scheduleTone({ freq: f, start: t + i * 0.085, dur: 0.78, type: 'triangle', gain: 0.28, attack: 0.012 });
+      scheduleTone({ freq: f * 2, start: t + i * 0.085, dur: 0.45, type: 'sine', gain: 0.12, attack: 0.008 });
+    });
+    scheduleNoise({ start: t + 0.1, dur: 0.65, filterType: 'highpass', freq: 3200, endFreq: 6500, q: 1.4, gain: 0.14, attack: 0.08 });
+  }
+
+  function playGateOpen() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    // Deep majestic heavy door rumble & swoosh
+    scheduleTone({ freq: 95, endFreq: 48, start: t, dur: 1.25, type: 'sawtooth', gain: 0.20, attack: 0.08 });
+    scheduleTone({ freq: 142, endFreq: 72, start: t, dur: 1.15, type: 'triangle', gain: 0.34, attack: 0.06 });
+    scheduleNoise({ start: t, dur: 1.35, filterType: 'bandpass', freq: 240, endFreq: 980, q: 1.2, gain: 0.42, attack: 0.12 });
+    // Magical creak overtone
+    scheduleTone({ freq: 320, endFreq: 520, start: t + 0.25, dur: 0.65, type: 'triangle', gain: 0.18, attack: 0.06 });
+  }
+
+  function playPortalShimmer() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    scheduleTone({ freq: 174.61, endFreq: 261.63, start: t, dur: 1.1, type: 'sine', gain: 0.34, attack: 0.12 });
+    [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98].forEach((f, i) => {
+      scheduleTone({ freq: f, start: t + i * 0.075, dur: 0.85, type: 'sine', gain: 0.22, attack: 0.02 });
+    });
+    scheduleNoise({ start: t, dur: 1.0, filterType: 'bandpass', freq: 1200, endFreq: 4800, q: 2.0, gain: 0.20, attack: 0.15 });
+  }
+
+  function playCandleBlow() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    // Realistic loud breath whoosh
+    scheduleNoise({ start: t, dur: 0.72, filterType: 'bandpass', freq: 1650, endFreq: 320, q: 0.85, gain: 0.58, attack: 0.03 });
+    scheduleNoise({ start: t + 0.04, dur: 0.55, filterType: 'highpass', freq: 2200, endFreq: 800, q: 0.7, gain: 0.28, attack: 0.04 });
+    // Soft magic extinguish sparkle
+    scheduleTone({ freq: 880, endFreq: 440, start: t + 0.12, dur: 0.48, type: 'sine', gain: 0.22, attack: 0.015 });
+    scheduleTone({ freq: 1318.51, start: t + 0.28, dur: 0.45, type: 'sine', gain: 0.16, attack: 0.01 });
+  }
+
+  function playCountdownTick(n) {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    const urgent = n <= 3;
+    const baseFreq = urgent ? 659.25 + (3 - n) * 110 : 523.25;
+    // Clear loud cinematic countdown beep
+    scheduleTone({ freq: baseFreq, start: t, dur: urgent ? 0.22 : 0.16, type: 'triangle', gain: urgent ? 0.44 : 0.36, attack: 0.008 });
+    scheduleTone({ freq: baseFreq * 2, start: t, dur: 0.12, type: 'sine', gain: 0.20, attack: 0.005 });
+    // Subtle deep pulse underneath
+    scheduleTone({ freq: urgent ? 130.81 : 98.0, endFreq: 65, start: t, dur: 0.20, type: 'sine', gain: 0.30, attack: 0.006 });
+  }
+
+  function playCountdownFinal() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    scheduleTone({ freq: 1046.50, start: t, dur: 0.55, type: 'triangle', gain: 0.42, attack: 0.01 });
+    scheduleTone({ freq: 1318.51, start: t + 0.06, dur: 0.65, type: 'sine', gain: 0.34, attack: 0.01 });
+    scheduleTone({ freq: 1567.98, start: t + 0.12, dur: 0.85, type: 'sine', gain: 0.34, attack: 0.015 });
+    scheduleNoise({ start: t, dur: 0.8, filterType: 'bandpass', freq: 900, endFreq: 4200, q: 1.5, gain: 0.28, attack: 0.05 });
+  }
+
+  function playFireworkBurst() {
+    if (!canPlaySFX()) return;
+    const nowMs = performance.now();
+    if (nowMs - lastFwSound < 210) return;
+    lastFwSound = nowMs;
+    const t = ctx.currentTime;
+    // Punchy sky-boom thump
+    scheduleTone({ freq: 155 + Math.random() * 35, endFreq: 38, start: t, dur: 0.38, type: 'sine', gain: 0.44, attack: 0.005 });
+    // Crisp crackling explosion
+    scheduleNoise({ start: t, dur: 0.52, filterType: 'lowpass', freq: 2400 + Math.random() * 1200, endFreq: 360, q: 0.9, gain: 0.42, attack: 0.005 });
+    // Sparkling high crackle pings
+    for (let i = 0; i < 3; i++) {
+      scheduleTone({ freq: 1500 + Math.random() * 1800, start: t + 0.05 + i * 0.065, dur: 0.11, type: 'sine', gain: 0.10, attack: 0.004 });
+    }
+  }
+
+  function playFanfare() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    // Grand New Year celebratory fanfare progression
+    const hits = [
+      { f: [523.25, 659.25, 783.99], bass: 130.81, d: 0.28, at: 0.00 },
+      { f: [523.25, 659.25, 783.99], bass: 130.81, d: 0.24, at: 0.22 },
+      { f: [587.33, 783.99, 987.77], bass: 146.83, d: 0.30, at: 0.40 },
+      { f: [659.25, 783.99, 1046.50], bass: 130.81, d: 0.95, at: 0.64 },
+      { f: [783.99, 1046.50, 1318.51], bass: 174.61, d: 0.55, at: 1.15 },
+      { f: [1046.50, 1318.51, 1567.98], bass: 130.81, d: 1.50, at: 1.48 }
+    ];
+    hits.forEach(h => {
+      scheduleTone({ freq: h.bass, start: t + h.at, dur: h.d + 0.2, type: 'sine', gain: 0.36, attack: 0.015 });
+      h.f.forEach(freq => {
+        scheduleTone({ freq, start: t + h.at, dur: h.d, type: 'triangle', gain: 0.22, attack: 0.018 });
+        scheduleTone({ freq: freq * 2, start: t + h.at, dur: h.d * 0.7, type: 'sine', gain: 0.08, attack: 0.012 });
+      });
+    });
+    // Celebratory cymbal/sparkle wash
+    scheduleNoise({ start: t + 0.64, dur: 1.1, filterType: 'highpass', freq: 3800, endFreq: 1800, q: 0.8, gain: 0.16, attack: 0.04 });
+    scheduleNoise({ start: t + 1.48, dur: 1.4, filterType: 'highpass', freq: 4200, endFreq: 1600, q: 0.8, gain: 0.20, attack: 0.04 });
+  }
+
+  function playLetterOpen() {
+    if (!canPlaySFX()) return;
+    const t = ctx.currentTime;
+    // Soft paper envelope rustle
+    scheduleNoise({ start: t, dur: 0.28, filterType: 'bandpass', freq: 2200, endFreq: 3600, q: 1.8, gain: 0.28, attack: 0.02 });
+    // Tender music-box chord
+    [440.00, 523.25, 659.25, 880.00].forEach((f, i) => {
+      scheduleTone({ freq: f, start: t + 0.08 + i * 0.09, dur: 0.85, type: 'sine', gain: 0.24, attack: 0.015 });
+    });
+  }
+
+  // Resume smoothly when returning to tab on mobile/desktop
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && sound && ctx) {
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (!musicRunning) startMusic();
+    }
+  });
+
+  return {
+    ensureContext,
+    setSoundEnabled,
+    startMusic,
+    playClick,
+    playSparkleTick,
+    playRetrySoft,
+    playHeartComplete,
+    playGateOpen,
+    playPortalShimmer,
+    playCandleBlow,
+    playCountdownTick,
+    playCountdownFinal,
+    playFireworkBurst,
+    playFanfare,
+    playLetterOpen
+  };
+})();
+
+/* =========================================================================
+   NAVIGATION & CONTROLS
+   ========================================================================= */
+function typeWish() {
+  const el = document.getElementById('typedWish');
+  if (!el || el.dataset.typed) return;
+  const full = el.textContent;
+  el.dataset.typed = '1';
+  el.textContent = '';
+  let i = 0;
+  const t = setInterval(() => {
+    el.textContent += full.charAt(i++);
+    if (i >= full.length) clearInterval(t);
+  }, 24);
+  setTimeout(() => document.getElementById('secretEnding').classList.add('reveal'), full.length * 24 + 1800);
+}
+
+function go(n) {
+  sections[current].classList.remove('active');
+  current = n;
+  sections[current].classList.add('active');
+  dots.forEach((d, i) => d.classList.toggle('on', i === n));
+  if (n === 4) {
+    startFireworks();
+    AudioEngine.playFanfare();
+    setTimeout(typeWish, 650);
+  } else {
+    stopFireworks();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+soundBtn.addEventListener('click', () => {
+  const next = !sound;
+  AudioEngine.setSoundEnabled(next);
+  if (next) AudioEngine.playClick();
+});
+
+document.getElementById('fullBtn').addEventListener('click', () => {
+  AudioEngine.playClick();
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  AudioEngine.setSoundEnabled(true);
+  AudioEngine.playClick();
+  go(1);
+});
+
+/* =========================================================================
+   STEP 1: HEART DRAWING INTERACTION
+   ========================================================================= */
+const canvas = document.getElementById('draw');
+const ctx2d = canvas.getContext('2d');
+let drawing = false, points = [], done = false;
+
+function sizeCanvas() {
+  const r = canvas.getBoundingClientRect();
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = r.width * dpr;
+  canvas.height = r.height * dpr;
+  ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx2d.lineWidth = 5;
+  ctx2d.lineCap = 'round';
+  ctx2d.lineJoin = 'round';
+  ctx2d.strokeStyle = '#ffb1c1';
+}
+sizeCanvas();
+window.addEventListener('resize', sizeCanvas);
+
+function pos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+function traceProgress() {
+  const target = 260;
+  const length = points.reduce((sum, p, i) => i ? sum + Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y) : 0, 0);
+  const pct = Math.min(100, Math.round(length / target * 100));
+  document.getElementById('heartProgress').style.width = pct + '%';
+  document.getElementById('drawHint').textContent = 'Heart outline progress: ' + pct + '%';
+}
+
+canvas.addEventListener('pointerdown', e => {
+  if (done) return;
+  drawing = true;
+  points = [];
+  ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+  ctx2d.beginPath();
+  const p = pos(e);
+  points.push(p);
+  ctx2d.moveTo(p.x, p.y);
+  canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (!drawing) return;
+  const p = pos(e);
+  points.push(p);
+  ctx2d.lineTo(p.x, p.y);
+  ctx2d.stroke();
+  traceProgress();
+  AudioEngine.playSparkleTick();
+  if (Math.random() < 0.65) {
+    const s = document.createElement('i');
+    s.className = 'heart-spark';
+    s.style.left = p.x + 'px';
+    s.style.top = p.y + 'px';
+    s.style.setProperty('--dx', (Math.random() * 44 - 22) + 'px');
+    s.style.setProperty('--dy', (Math.random() * -40 - 8) + 'px');
+    canvas.parentElement.appendChild(s);
+    setTimeout(() => s.remove(), 700);
+  }
+});
+
+canvas.addEventListener('pointerup', () => {
+  if (!drawing) return;
+  drawing = false;
+  if (points.length < 25) return;
+  const first = points[0], last = points[points.length - 1];
+  const close = Math.hypot(last.x - first.x, last.y - first.y);
+  const xs = points.map(p => p.x), ys = points.map(p => p.y);
+  const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+  const length = points.reduce((s, p, i) => i ? s + Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y) : 0, 0);
+  const closed = close < Math.max(34, Math.min(w, h) * 0.24);
+  const heartSized = w > canvas.clientWidth * 0.28 && h > canvas.clientHeight * 0.28 && w / h > 0.55 && w / h < 1.8;
+  if (closed && heartSized && length > 260) {
+    done = true;
+    document.getElementById('heartProgress').style.width = '100%';
+    document.getElementById('drawHint').textContent = '100% complete! You made it — heart unlocked ❤️';
+    const b = document.getElementById('heartDone');
+    b.disabled = false;
+    b.style.opacity = 1;
+    AudioEngine.playHeartComplete();
+  } else {
+    document.getElementById('drawHint').textContent = 'Almost! Trace the whole heart and join the line back near where you started.';
+    AudioEngine.playRetrySoft();
+  }
+});
+
+document.getElementById('heartDone').addEventListener('click', () => {
+  AudioEngine.playClick();
+  go(2);
+});
+
+/* =========================================================================
+   STEP 2: MAGIC GATE, PETALS & PORTAL
+   ========================================================================= */
+function rainPetals() {
+  const box = document.getElementById('petals');
+  for (let i = 0; i < 34; i++) {
+    const e = document.createElement('i');
+    e.className = 'petal';
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.setProperty('--fall', (4 + Math.random() * 5) + 's');
+    e.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+    e.style.animationDelay = (Math.random() * 1.5) + 's';
+    box.appendChild(e);
+    setTimeout(() => e.remove(), 11000);
+  }
+}
+
+document.getElementById('openGate').addEventListener('click', () => {
+  gateTimers.forEach(clearTimeout);
+  gateTimers = [];
+  AudioEngine.playClick();
+  document.getElementById('gate').classList.add('open');
+  AudioEngine.playGateOpen();
+  rainPetals();
+  const portal = document.getElementById('portalWrap');
+  gateTimers.push(setTimeout(() => {
+    portal.classList.add('show');
+    AudioEngine.playPortalShimmer();
+  }, 650));
+  gateTimers.push(setTimeout(() => {
+    portal.classList.remove('show');
+    go(3);
+  }, 2300));
+});
+
+/* =========================================================================
+   STEP 3: CANDLE BLOW & COUNTDOWN
+   ========================================================================= */
+function extinguish() {
+  if (document.getElementById('flame').classList.contains('off')) return;
+  document.getElementById('flame').classList.add('off');
+  AudioEngine.playCandleBlow();
+
+  const smoke = document.createElement('div');
+  smoke.className = 'smoke';
+  document.querySelector('.candle').appendChild(smoke);
+  setTimeout(() => smoke.remove(), 2200);
+
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+  clearInterval(blowTimer);
+  blowTimer = null;
+
+  document.getElementById('blowBtn').classList.add('hidden');
+  document.getElementById('blowHint').classList.add('hidden');
+  document.getElementById('manualBlowBtn').classList.add('hidden');
+
+  const box = document.getElementById('countdownBox');
+  const num = document.getElementById('countNum');
+  box.classList.remove('hidden');
+
+  let n = 10;
+  num.textContent = n;
+  AudioEngine.playCountdownTick(n);
+
+  clearInterval(countdownTimer);
+  countdownTimer = setInterval(() => {
+    n--;
+    if (n > 0) {
+      num.textContent = n;
+      num.style.animation = 'none';
+      void num.offsetWidth;
+      num.style.animation = '';
+      AudioEngine.playCountdownTick(n);
+    } else {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+      num.textContent = '2027!';
+      AudioEngine.playCountdownFinal();
+      setTimeout(() => go(4), 900);
+    }
+  }, 800);
+}
+
+document.getElementById('manualBlowBtn').addEventListener('click', () => {
+  AudioEngine.playClick();
+  extinguish();
+});
+
+document.getElementById('blowBtn').addEventListener('click', async () => {
+  AudioEngine.playClick();
+  const hint = document.getElementById('blowHint');
+  const manualBtn = document.getElementById('manualBlowBtn');
+  if (!navigator.mediaDevices?.getUserMedia) {
+    hint.textContent = 'Mic available nahi hai — neeche button tap karke candle bujha sakte ho.';
+    manualBtn.classList.remove('hidden');
+    return;
+  }
+  try {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    clearInterval(blowTimer);
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ac = AudioEngine.ensureContext();
+    if (!ac) {
+      manualBtn.classList.remove('hidden');
+      return;
+    }
+    const source = ac.createMediaStreamSource(stream);
+    analyser = ac.createAnalyser();
+    analyser.fftSize = 512;
+    source.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    let base = 0;
+    hint.textContent = 'Now blow gently towards your phone microphone…';
+    const start = Date.now();
+    blowTimer = setInterval(() => {
+      analyser.getByteFrequencyData(data);
+      const avg = data.reduce((a, b) => a + b, 0) / data.length;
+      if (Date.now() - start < 500) {
+        base = (base + avg) / 2;
+      } else if (avg > Math.max(24, base * 1.8)) {
+        clearInterval(blowTimer);
+        blowTimer = null;
+        extinguish();
+      }
+      if (Date.now() - start > 12000) {
+        clearInterval(blowTimer);
+        blowTimer = null;
+        hint.textContent = 'No blow detected? Tap the button again, or use the candle button below.';
+        manualBtn.classList.remove('hidden');
+        stream?.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+    }, 120);
+  } catch (e) {
+    hint.textContent = 'Microphone permission nahi mili. Neeche candle bujhane ke liye tap karo.';
+    manualBtn.classList.remove('hidden');
+  }
+});
+
+document.getElementById('blowBtn').addEventListener('dblclick', extinguish);
+document.getElementById('blowHint').addEventListener('click', () => { if (current === 3) extinguish(); });
+
+/* =========================================================================
+   STEP 4: FIREWORKS CANVAS
+   ========================================================================= */
+const fw = document.getElementById('fireworks');
+const fctx = fw.getContext('2d');
+let particles = [], raf = 0, fwInitTimers = [];
+
+function resizeFW() {
+  fw.width = innerWidth * devicePixelRatio;
+  fw.height = innerHeight * devicePixelRatio;
+  fctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+}
+resizeFW();
+addEventListener('resize', resizeFW);
+
+function burst() {
+  const x = Math.random() * innerWidth;
+  const y = Math.random() * innerHeight * 0.58 + innerHeight * 0.08;
+  const hue = Math.random() * 30 + 340;
+  for (let i = 0; i < 75; i++) {
+    const a = Math.PI * 2 * i / 75;
+    const v = Math.random() * 4 + 1.2;
+    particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 70 + Math.random() * 30, h: hue + Math.random() * 18 });
+  }
+  if (fireworksOn) AudioEngine.playFireworkBurst();
+}
+
+function frame() {
+  if (!fireworksOn) return;
+  fctx.clearRect(0, 0, innerWidth, innerHeight);
+  if (Math.random() < 0.045) burst();
+  particles = particles.filter(p => p.life > 0);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.vx *= 0.99;
+    p.life--;
+    fctx.fillStyle = `hsla(${p.h},100%,70%,${p.life / 100})`;
+    fctx.beginPath();
+    fctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    fctx.fill();
+  }
+  raf = requestAnimationFrame(frame);
+}
+
+function startFireworks() {
+  if (fireworksOn) return;
+  fireworksOn = true;
+  frame();
+  fwInitTimers.forEach(clearTimeout);
+  fwInitTimers = [];
+  for (let i = 0; i < 4; i++) {
+    fwInitTimers.push(setTimeout(burst, i * 500));
+  }
+}
+
+function stopFireworks() {
+  fireworksOn = false;
+  cancelAnimationFrame(raf);
+  fwInitTimers.forEach(clearTimeout);
+  fwInitTimers = [];
+  fctx.clearRect(0, 0, innerWidth, innerHeight);
+  particles = [];
+}
+
+/* =========================================================================
+   SHARE, LETTER & REPLAY
+   ========================================================================= */
+function fallbackCopy(text, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(msg);
+  } catch (e) {
+    showToast('Copy this website link from your browser address bar.');
+  }
+  ta.remove();
+}
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  AudioEngine.playClick();
+  const data = { title: 'Shailendra Gour | Happy New Year 2027', text: 'A special New Year 2027 surprise for Shailendra Gour ❤️', url: location.href };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(location.href);
+      showToast('Surprise link copied! Share it with Shailendra.');
+    } else {
+      fallbackCopy(location.href, 'Surprise link copied! Share it with Shailendra.');
+    }
+  } catch (e) {}
+});
+
+document.getElementById('shareCardBtn').addEventListener('click', async () => {
+  AudioEngine.playClick();
+  const textMsg = 'Happy New Year 2027, Shailendra Gour! New year. New memories. Same amazing friendship. ❤️';
+  try {
+    if (navigator.share) await navigator.share({ title: 'Friendship Card for Shailendra Gour', text: textMsg, url: location.href });
+    else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(textMsg + ' ' + location.href);
+      showToast('Friendship card message and link copied!');
+    } else {
+      fallbackCopy(textMsg + ' ' + location.href, 'Friendship card message and link copied!');
+    }
+  } catch (e) {}
+});
+
+function openLetter() {
+  const paper = document.getElementById('letterPaper');
+  paper.classList.toggle('open');
+  AudioEngine.playLetterOpen();
+  document.getElementById('secretEnding').classList.add('reveal');
+}
+
+document.getElementById('envelope').addEventListener('click', openLetter);
+document.getElementById('envelope').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openLetter();
+  }
+});
+
+document.getElementById('replayBtn').addEventListener('click', () => {
+  AudioEngine.playClick();
+  gateTimers.forEach(clearTimeout);
+  gateTimers = [];
+  clearInterval(countdownTimer);
+  countdownTimer = null;
+  clearInterval(blowTimer);
+  blowTimer = null;
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+
+  document.getElementById('portalWrap').classList.remove('show');
+  document.getElementById('gate').classList.remove('open');
+  document.getElementById('flame').classList.remove('off');
+  document.getElementById('blowBtn').classList.remove('hidden');
+  document.getElementById('blowHint').classList.remove('hidden');
+  document.getElementById('blowHint').textContent = 'Microphone permission ke baad phone ke paas softly blow karo. Ya button se candle bujha do.';
+  document.getElementById('manualBlowBtn').classList.add('hidden');
+  document.getElementById('countdownBox').classList.add('hidden');
+  document.getElementById('letterPaper').classList.remove('open');
+
+  ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+  points = [];
+  done = false;
+  document.getElementById('heartProgress').style.width = '0%';
+  document.getElementById('heartDone').disabled = true;
+  document.getElementById('heartDone').style.opacity = 0.45;
+  document.getElementById('drawHint').textContent = 'Trace the full heart outline. Progress: 0%';
+
+  go(0);
+});
+</script>
+</body>
+</html>
